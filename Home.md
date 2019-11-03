@@ -2,18 +2,16 @@
 
 
 
-Semester Project Sprint 1
-Fall 2019
-Group 5: Jake Alongi, Matt Hudson, Tim Kuehker, Rebecca Parker
+# Semester Project Sprint 1
+## Fall 2019
+## Group 5: Jake Alongi, Matt Hudson, Tim Kuehker, Rebecca Parker
 
-Table of Contents
-Use Cases
-Data Sources
-Technologies Needed
-Design Overview / Endpoint Definitions
-Appendix (notes we made during class)
-
-
+1. Table of Contents
+1. Use Cases
+1. Data Sources
+1. Technologies Needed
+1. Design Overview / Endpoint Definitions
+1. Appendix (notes we made during class)
 
 
 
@@ -43,7 +41,9 @@ Appendix (notes we made during class)
 
 
 
-Use Cases
+
+
+## Use Cases
 Repo contributor: 
 A repo contributor wants a personal “GitHub Report.” They gather data about their personal commits over time to produce a graph to visualize their commits over time. 
 Repo manager:
@@ -51,20 +51,20 @@ A manager of a repo identifies points of interest in the life of the repo to ide
 Repo manager:
 A repo manager wants to see the distribution of work for an employee among multiple repos. They are able to gather data on which repos an employee commits most and/or least to, and use this insight to assign work to multiple developers among multiple repos. 
 
-Data Sources
+## Data Sources
 Augur Database:
 Data selected from key cntrb_id from Contributors table. Each cntrb_id has a one-to-many commits that have the relevant info needed: cmt_committer_date is the only required data needed and the cntrb_id to query the results. 
 From repo table we need the repo_id key, from there we can select a count of unique cmt_id keys from commits. If we want to organize by date we need the cmt_author_date as well. 
 Data would be selected from key repo_id from the repo table which would give us a set of commits tables for that repo, for each repo_id in the commits table we would match the cmt_committer_name with the commits from other repos to see if the same user is committing in different repos. Alternatively we could instead use the contributors table to query by cntrb_id and count the number of commit_id in commits affiliated with the cntrb_id. We would still have to do this for all repos. Commits table has the date of each commit if we wanted to display this on a timeline in cmt_author_date.
 
-Technologies Needed
+## Technologies Needed
 Flask - Python server framework for serving API endpoints. We chose this over NodeJS, even though some of us have Node experience, we noticed Flask is used in Augur, so we wanted to use the same framework. We will need to look into the tutorials on how to make Flask endpoints, but we have experience in serving JSON.
 
 SQL (the Augur database) - we will need to execute SQL queries on the Augur database in order to grab the data we need for our project.
 
 A Linux Server - these are the ones we got in class. We can use this to serve the endpoints and test our project by deploying the Flask there.
 
-Design Overview / Endpoint Definitions
+## Design Overview / Endpoint Definitions
 To get the data:
 Access the database through an SQL query
 Get the results back, pack into JSON
@@ -87,7 +87,7 @@ timeline: [{date: <date 1>, commits: 4}, {date: <date 2>, commits: 5}, etc. etc.
 Repos/commits per contributor
 For this endpoint, it will be provided the ID of a specific contributor. Then, we will use that ID to find every commit by that user, then return a list of repos the contributor has worked on, as well as how many commits per repo,.
 
-Appendix (notes we made during class)
+## Appendix (notes we made during class)
 Useful Links
 ERD
 Create A Metric
